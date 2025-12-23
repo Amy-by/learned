@@ -1,0 +1,164 @@
+#include "dStruct.h"
+// 单链表节点结构体
+//typedef struct Node {
+//    int data;
+//    struct Node *next;
+//} Node;
+
+// 单链表结构体
+//typedef struct LinkedList {
+//    Node *head;
+//    int size;
+//} LinkedList;
+
+// 创建新节点
+Node *node_create(int data) {
+    Node newNode;
+    newNode.data = data;
+    newNode.next = NULL;
+    return *newNode;
+}
+
+// 初始化单链表
+LinkedList *list_init() {
+    LinkedList L;
+    L.head = node_create(0);
+    L.size = 0;
+    return *L;
+}
+
+// 销毁单链表
+void list_destroy(LinkedList *list) {
+    while(list->size!=1)
+    {
+        list->head->next = list->head->next->next;
+        free(list->head->next);
+        list->size--;
+    }
+    free(list->*head);
+    
+}
+
+// 在链表头部插入节点
+bool list_insert_head(LinkedList *list, int data) {
+    new = node_create(data);
+    new->next = list->head->next;
+    list->head->next = new;
+    size++;
+    return true;
+}
+
+// 在链表尾部插入节点
+bool list_insert_tail(LinkedList *list, int data) {
+    
+    Node *p=list->head;
+    while(p->next!=NULL)
+    {
+        p = p->next;
+    }
+    p->next = node_create(data);
+    size++;
+    return true;
+}
+
+// 在指定位置插入节点
+bool list_insert(LinkedList *list, int index, int data) {
+    Node *p=list->head;
+    for(int i = 0；i<index-1;i++)
+    {
+        p = p->next;
+    }
+    new = node_create(data);
+    new->next = p->next;
+    p->next = new;
+
+    size++;
+    return true;
+}
+
+// 删除链表头部节点
+bool list_delete_head(LinkedList *list) {
+
+    list->head->next = list->head->next->next;
+    free(head->next);
+    size--;
+    return true;
+}
+
+// 删除链表尾部节点
+bool list_delete_tail(LinkedList *list) {
+    Node *p=list->head;
+    while(p->next!=NULL)
+    {
+        p=p->next;
+    }
+    free(p->next);
+    p->next=NULL;
+    size--;
+    return true;
+}
+
+// 删除指定位置节点
+bool list_delete(LinkedList *list, int index) {
+    Node *p=list->head;
+    Node temp;
+    for(int i = 0；i<index-1;i++)
+    {
+        p = p->next;
+    }
+    temp=p->next->next;
+    free(p->next);
+    p->next=temp;
+
+    size--;
+    return true;
+    
+}
+
+// 查找指定位置的节点数据
+int list_get(LinkedList *list, int index) {
+    Node *p=list->head;
+    for(int i = 0；i<index-1;i++)
+    {
+        p = p->next;
+    }
+    return p->next->data;
+}
+
+// 修改指定位置的节点数据
+bool list_set(LinkedList *list, int index, int data) {
+    return false;
+}
+
+// 查找指定数据的节点位置
+int list_find(LinkedList *list, int data) {
+    return -1;
+}
+
+// 判断链表是否为空
+bool list_is_empty(LinkedList *list) {
+    return true;
+}
+
+// 获取链表长度
+int list_get_size(LinkedList *list) {
+    return 0;
+}
+
+// 清空链表
+void list_clear(LinkedList *list) {
+    
+}
+
+// 打印链表
+void list_print(LinkedList *list) {
+    int i;
+    Node *p=list->head;
+    while(p!=NULL)
+    {
+        printf("%d",p->data);
+        p = p->next;
+    }
+}
+
+
